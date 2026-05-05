@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literary MBTI Quiz</title>
+    <style>
+        /* Base Styling */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #1c1e21; /* Dark background looks great on mobile */
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden; /* Prevents whole-page scrolling, we only want the quiz to scroll */
+        }
+
+        /* THE MAGIC: CSS Scroll Snapping 
+           This container holds everything and snaps to each question.
+        */
+        .quiz-container {
+            height: 100vh;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory; /* Snaps vertically */
+            scrollbar-width: none; /* Hides scrollbar in Firefox */
+        }
+        
+        .quiz-container::-webkit-scrollbar { 
+            display: none; /* Hides scrollbar in Chrome/Safari */
+        }
+
+        /* Each question block fills exactly 1 screen (100vh) */
+        .question-block {
+            height: 100vh;
+            scroll-snap-align: start; /* Tells the browser to snap to the top of this block */
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            background-color: #f8f9fa;
+        }
+
+        .question-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #1c1e21;
+            text-align: center;
+        }
+
+        /* Horizontal Lego Stacking
+           1 column, 4 equal rows taking up the rest of the screen space.
+        */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 single column */
+            grid-template-rows: repeat(4, 1fr); /* 4 horizontal rows */
+            gap: 4px; /* Lego gap */
+            border-radius: 12px;
+            overflow: hidden;
+            flex-grow: 1; /* Stretches the grid to fill the empty space below the title */
+            margin-bottom: 20px;
+        }
+
+        /* The Clickable Image Labels (Unchanged from before) */
+        .image-option {
+            position: relative;
+            cursor: pointer;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .image-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            transition: background 0.3s ease;
+        }
+
+        .option-text {
+            position: relative;
+            z-index: 1;
+            color: #ffffff;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+            transition: transform 0.3s ease;
+        }
+
+        /* Selected State */
+        .image-option input[type="radio"]:checked + .overlay {
+            background: rgba(0, 0, 0, 0.1);
+            box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 8px #000000;
+        }
+
+        .image-option input[type="radio"]:checked ~ .option-text {
+            transform: scale(1.15);
+        }
+
+        /* Submit Screen Layout */
+        .submit-block {
+            justify-content: center;
+            background-color: #1c1e21;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 20px;
+            background-color: #ffffff;
+            color: #1c1e21;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px; /* Adds space between the grid and the button */
+            flex-shrink: 0;   /* Ensures the button stays its full height */
+        }
+    </style>
+</head>
+<body>
+
+    <form action="/result" method="post" class="quiz-container">
+
+        <div class="question-block">
+            <div class="question-title">Question 1</div>
+            <div class="options-grid">
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead2708?w=800&q=80');">
+                    <input type="radio" name="answer1" value="es" required>
+                    <span class="overlay"></span><span class="option-text">ES</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80');">
+                    <input type="radio" name="answer1" value="en">
+                    <span class="overlay"></span><span class="option-text">EN</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80');">
+                    <input type="radio" name="answer1" value="is">
+                    <span class="overlay"></span><span class="option-text">IS</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80');">
+                    <input type="radio" name="answer1" value="in">
+                    <span class="overlay"></span><span class="option-text">IN</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Question 2</div>
+            <div class="options-grid">
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1474932430478-367d16b99231?w=800&q=80');">
+                    <input type="radio" name="answer2" value="st" required>
+                    <span class="overlay"></span><span class="option-text">ST</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80');">
+                    <input type="radio" name="answer2" value="sf">
+                    <span class="overlay"></span><span class="option-text">SF</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80');">
+                    <input type="radio" name="answer2" value="nt">
+                    <span class="overlay"></span><span class="option-text">NT</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=800&q=80');">
+                    <input type="radio" name="answer2" value="nf">
+                    <span class="overlay"></span><span class="option-text">NF</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Question 3</div>
+            <div class="options-grid">
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80');">
+                    <input type="radio" name="answer3" value="tj" required>
+                    <span class="overlay"></span><span class="option-text">TJ</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead2708?w=800&q=80');">
+                    <input type="radio" name="answer3" value="tp">
+                    <span class="overlay"></span><span class="option-text">TP</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80');">
+                    <input type="radio" name="answer3" value="fj">
+                    <span class="overlay"></span><span class="option-text">FJ</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80');">
+                    <input type="radio" name="answer3" value="fn">
+                    <span class="overlay"></span><span class="option-text">FN</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Question 4</div>
+            <div class="options-grid">
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=800&q=80');">
+                    <input type="radio" name="answer4" value="je" required>
+                    <span class="overlay"></span><span class="option-text">JE</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80');">
+                    <input type="radio" name="answer4" value="ji">
+                    <span class="overlay"></span><span class="option-text">JI</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80');">
+                    <input type="radio" name="answer4" value="pe">
+                    <span class="overlay"></span><span class="option-text">PE</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1474932430478-367d16b99231?w=800&q=80');">
+                    <input type="radio" name="answer4" value="pi">
+                    <span class="overlay"></span><span class="option-text">PI</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Question 5</div>
+            <div class="options-grid">
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?w=800&q=80');">
+                    <input type="radio" name="answer5" value="sj" required>
+                    <span class="overlay"></span><span class="option-text">SJ</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80');">
+                    <input type="radio" name="answer5" value="sp">
+                    <span class="overlay"></span><span class="option-text">SP</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1455390582262-044cdead2708?w=800&q=80');">
+                    <input type="radio" name="answer5" value="nj">
+                    <span class="overlay"></span><span class="option-text">NJ</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=800&q=80');">
+                    <input type="radio" name="answer5" value="np">
+                    <span class="overlay"></span><span class="option-text">NP</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="question-block">
+            <div class="question-title">Question 6</div>
+            <div class="options-grid">
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1512820790803-83ca734da794?w=800&q=80');">
+                    <input type="radio" name="answer6" value="te" required>
+                    <span class="overlay"></span><span class="option-text">TE</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=800&q=80');">
+                    <input type="radio" name="answer6" value="ti">
+                    <span class="overlay"></span><span class="option-text">TI</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1474932430478-367d16b99231?w=800&q=80');">
+                    <input type="radio" name="answer6" value="fe">
+                    <span class="overlay"></span><span class="option-text">FE</span>
+                </label>
+                <label class="image-option" style="background-image: url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80');">
+                    <input type="radio" name="answer6" value="fi">
+                    <span class="overlay"></span><span class="option-text">FI</span>
+                </label>
+            </div>
+            
+            <button type="submit">See Result</button>
+        </div>
+
+    </form>
+        
+
+      
+     
+    </form>
+
+    <script>
+        // Find every hidden radio button
+        const options = document.querySelectorAll('input[type="radio"]');
+        
+        options.forEach(option => {
+            // When an option is clicked/changed...
+            option.addEventListener('change', function() {
+                // Find the current full-screen block
+                const currentBlock = this.closest('.question-block');
+                // Find the next full-screen block
+                const nextBlock = currentBlock.nextElementSibling;
+                
+                // If there is a next block, smoothly scroll down to it!
+                if (nextBlock) {
+                    nextBlock.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

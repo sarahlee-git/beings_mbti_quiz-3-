@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Literary MBTI - Your Result</title>
+    <style>
+        /* Base Styling matching index.html */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #1c1e21;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Unified Card Container */
+        .result-container {
+            max-width: 500px;
+            width: 100%;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: 300;
+            letter-spacing: -0.5px;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+            color: #65676b;
+            text-transform: uppercase;
+        }
+
+        /* Standout MBTI Result */
+        .mbti {
+            font-size: 4rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin: 10px 0 30px;
+            color: #1c1e21;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e4e6eb;
+            margin: 30px 0;
+        }
+
+        .match-intro {
+            font-size: 1.1rem;
+            color: #65676b;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+
+        /* Styled Character Image */
+        img {
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 25px;
+            object-fit: cover;
+        }
+
+        .character {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .character strong {
+            font-weight: 700;
+            color: #1c1e21;
+        }
+
+        .character em {
+            font-style: normal;
+            color: #65676b;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .personality-desc {
+            line-height: 1.6;
+            color: #4b4c4f;
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        /* Button Styling identical to index.html */
+        .try-again-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: #1c1e21;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+            box-sizing: border-box;
+        }
+
+        .try-again-btn:hover {
+            background-color: #3a3b3c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="result-container">
+
+    <h1>Your Result</h1>
+
+    <div class="mbti">
+        {{ result }}
+    </div>
+    
+    <div class="divider"></div>
+
+    <div class="match-intro">This character is most like you:</div>
+    
+    <!-- Image tags updated with soft shadow and rounded corners -->
+    <img src="{{ photo_url }}" alt="{{ character }}" width="250">
+    
+    <div class="character">
+        <strong>{{ character }}</strong>
+        <em>from {{ work }}</em>
+    </div>
+    
+    <p class="personality-desc">{{ character }} is known for being {{ personality }}.</p>
+   
+    <!-- Anchor tag updated to look like the submit button -->
+    <a href="/" class="try-again-btn">Try Again</a>
+
+</div>
+
+</body>
+</html>
